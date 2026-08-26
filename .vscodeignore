@@ -1,0 +1,10 @@
+.git/**
+.gitignore
+.github/**
+.vscode/**
+test/**
+scripts/**
+docs/MARKETPLACE_COPY.md
+PUBLISHING.md
+claude-pet-*.vsix
+*.log

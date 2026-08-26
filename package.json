@@ -1,0 +1,179 @@
+{
+  "name": "claude-pet",
+  "displayName": "Claude Pet",
+  "description": "A tiny pixel crab that lives on your desktop and reacts to Claude Code activity.",
+  "version": "0.6.0",
+  "publisher": "local",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kotashovv/claude-pet-vs.git"
+  },
+  "homepage": "https://github.com/kotashovv/claude-pet-vs#readme",
+  "bugs": {
+    "url": "https://github.com/kotashovv/claude-pet-vs/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "pet",
+    "desktop-pet",
+    "pixel",
+    "desktop",
+    "crab",
+    "terminal",
+    "agent"
+  ],
+  "galleryBanner": {
+    "color": "#111214",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:claudePet.show",
+    "onCommand:claudePet.hide"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudePet.show",
+        "title": "Claude Pet: Show Pet"
+      },
+      {
+        "command": "claudePet.hide",
+        "title": "Claude Pet: Hide Pet"
+      },
+      {
+        "command": "claudePet.auto",
+        "title": "Claude Pet: Automatic Status"
+      },
+      {
+        "command": "claudePet.working",
+        "title": "Claude Pet: Set Working"
+      },
+      {
+        "command": "claudePet.thinking",
+        "title": "Claude Pet: Set Thinking"
+      },
+      {
+        "command": "claudePet.sleeping",
+        "title": "Claude Pet: Set Sleeping"
+      },
+      {
+        "command": "claudePet.celebrate",
+        "title": "Claude Pet: Celebrate"
+      },
+      {
+        "command": "claudePet.testNotification",
+        "title": "Claude Pet: Test Completion Notification"
+      },
+      {
+        "command": "claudePet.configure",
+        "title": "Claude Pet: Configure Pet"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Pet",
+      "properties": {
+        "claudePet.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Claude Pet when VS Code starts."
+        },
+        "claudePet.alwaysOnTop": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep the pet above other windows."
+        },
+        "claudePet.scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.6,
+          "maximum": 3,
+          "description": "Pet size multiplier."
+        },
+        "claudePet.animationSpeed": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.25,
+          "maximum": 3,
+          "description": "Animation speed multiplier."
+        },
+        "claudePet.wallWalking": {
+          "type": "boolean",
+          "default": false,
+          "description": "Let the pet walk automatically along the screen edges."
+        },
+        "claudePet.hideAtEdgeWhenIdle": {
+          "type": "boolean",
+          "default": false,
+          "description": "Let an idle pet hide partly outside the screen and peek over the edge."
+        },
+        "claudePet.dialogClickAction": {
+          "type": "string",
+          "default": "externalTerminal",
+          "enum": [
+            "externalTerminal",
+            "vscodeTerminal",
+            "dismiss"
+          ],
+          "enumDescriptions": [
+            "Focus the most likely external terminal window running Claude.",
+            "Restore VS Code and focus its Claude terminal.",
+            "Only close the dialog."
+          ],
+          "description": "What happens when the notification body is clicked. The close button always dismisses it."
+        },
+        "claudePet.dialogFontScale": {
+          "type": "number",
+          "default": 1.35,
+          "minimum": 0.8,
+          "maximum": 2,
+          "description": "Dialog text size multiplier, independent from animation speed."
+        },
+        "claudePet.color": {
+          "type": "string",
+          "default": "#DA7756",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Crab color as a six-digit hex value."
+        },
+        "claudePet.idleToSleepSeconds": {
+          "type": "number",
+          "default": 90,
+          "minimum": 10,
+          "maximum": 3600,
+          "description": "Seconds without Claude activity before the pet falls asleep."
+        },
+        "claudePet.activityWindowSeconds": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 30,
+          "description": "How recently a Claude session file must change to count as active work."
+        },
+        "claudePet.claudeDataPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Claude data directory. Empty means ~/.claude/projects."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx @vscode/vsce package",
+    "assets": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/generate-marketplace-assets.ps1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0"
+  }
+}
